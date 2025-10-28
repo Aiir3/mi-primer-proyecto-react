@@ -59,16 +59,20 @@ describe('ContactForm Component', () => {
   test('Muestra el mensaje de éxito si el formulario es válido', () => {
     render(<ContactForm />);
     
-    // Llenar todos los campos obligatorios
+   // Llenar todos los campos obligatorios
     fireEvent.change(screen.getByLabelText(/Nombre \*/i), { target: { value: 'Juan', name: 'nombre' } });
     fireEvent.change(screen.getByLabelText(/Email \*/i), { target: { value: 'juan@test.com', name: 'email' } });
+    
+    //  Simular la selección de un valor no vacío
+    fireEvent.change(screen.getByLabelText(/Tipo de Proyecto \*/i), { target: { value: 'sitio-web', name: 'tipo_proyecto' } });
+    
     fireEvent.change(screen.getByLabelText(/Asunto \*/i), { target: { value: 'Consulta', name: 'asunto' } });
     fireEvent.change(screen.getByLabelText(/Mensaje \*/i), { target: { value: 'Hola mundo', name: 'mensaje' } });
     fireEvent.click(screen.getByRole('checkbox', { name: /Acepto los términos y condiciones \*/i }));
 
     const submitButton = screen.getByRole('button', { name: /Enviar Mensaje/i });
     
-    // 🚨 Simular Evento de envío
+    //  Simular Evento de envío
     fireEvent.click(submitButton);
 
     // Verificar que el componente renderice el mensaje de éxito (Renderizado condicional)
